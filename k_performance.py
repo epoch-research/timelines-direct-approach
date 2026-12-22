@@ -22,7 +22,7 @@ def k_performance(kl_divergence, slowdown=1, confidence=0.9):
 
 # Finds the optimal settings for parameters (N) and data (D) given a compute budget (C)
 def optimal_N_D(C, A=A_param, B=B_param, alpha=alpha_param, beta=beta_param):
-    G = (alpha * A)/(beta * B) ** (1 / (alpha + beta))
+    G = ((alpha * A)/(beta * B)) ** (1 / (alpha + beta))
     a = beta/(alpha + beta)
     b = alpha/(alpha + beta)
     return (G*(C/6)**a, G**(-1)*(C/6)**b)
